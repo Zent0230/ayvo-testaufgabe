@@ -1,38 +1,44 @@
 # Ayvo Testaufgabe – Licht-Kachel
 
-Kleine Web-App zur Steuerung von Lichtern in Räumen (ähnlich Ayvo-Dashboard).
+Kleine, polished Web-App zur Steuerung von Lichtern in Räumen (ähnlich Ayvo-Dashboard).
 
-**Stack:** reines HTML, CSS und Vanilla JavaScript – kein Build-Schritt, keine Dependencies.
+**Stack:** reines HTML, CSS und Vanilla JavaScript – kein Build, keine Dependencies.
+
+---
 
 ## Schnellstart
 
-1. Repository klonen oder herunterladen
-2. `index.html` im Browser öffnen  
-   **oder** einen lokalen Server starten (empfohlen, damit `fetch` für `lights.json` funktioniert):
-
 ```bash
-# Mit Python (meist schon vorhanden)
+# Im Projektordner:
 python -m http.server 8080
-
-# oder mit npx
-npx serve .
 ```
 
-Dann im Browser öffnen: [http://localhost:8080](http://localhost:8080)
+Dann öffnen: **http://localhost:8080**
+
+> Tipp: Die App funktioniert auch, wenn `lights.json` nicht geladen werden kann  
+> (Fallback-Daten sind im JS eingebettet). Du kannst `index.html` notfalls auch direkt öffnen.
+
+---
 
 ## Funktionen
 
+### Pflicht
 - Drei Räume aus `lights.json` (Wohnzimmer, Küche, Schlafzimmer)
-- Jede Licht-Kachel zeigt Name, Zustand (An/Aus) und Helligkeit
-- **Klick auf die Kachel** schaltet das Licht um  
-  – Beim Einschalten ohne Helligkeit startet es bei **100 %**
-- **Schieberegler** steuert die Helligkeit (0–100 %)  
-  – Bei 0 % geht das Licht aus  
-  – Wird der Regler von 0 nach oben gezogen, geht das Licht an
-- Dunkles, ruhiges Design, mobiltauglich (getestet ab ca. 375 px Breite)
-- **Extra:** Zustand bleibt nach Reload erhalten (`localStorage`)
-- **Extra:** „Alle aus“-Button pro Raum
-- **Extra:** Tastatursteuerung (Tab + Enter / Leertaste)
+- Jede Kachel: Name, Zustand (An/Aus), Helligkeit
+- **Klick auf die Kachel** schaltet um – beim Einschalten ohne Helligkeit → **100 %**
+- **Schieberegler** 0–100 % – bei 0 geht das Licht aus, nach oben ziehen schaltet an
+- Dunkles, ruhiges Design, mobiltauglich (~375 px)
+
+### Extras
+- Zustand bleibt nach Reload (`localStorage`)
+- „Alle aus“-Button pro Raum
+- Tastatursteuerung (Tab + Enter / Leertaste)
+- Live-Zähler „X / Y aktiv“ im Header
+- Visuelles Glow je nach Helligkeit
+- Eingebetteter Fallback, falls `lights.json` 404 liefert
+- Favicon (kein 404 mehr)
+
+---
 
 ## Dateistruktur
 
@@ -40,25 +46,29 @@ Dann im Browser öffnen: [http://localhost:8080](http://localhost:8080)
 ayvo-testaufgabe/
 ├── index.html      # Markup
 ├── style.css       # Dark Theme + Layout
-├── app.js          # Logik (Laden, Toggle, Slider, Persistenz)
+├── app.js          # Logik (Laden, Toggle, Slider, Persistenz, Fallback)
 ├── lights.json     # Beispieldaten
 └── README.md
 ```
 
+---
+
 ## Verwendung von KI
 
-Die Aufgabe wurde mit Unterstützung von **Grok (xAI)** umgesetzt:
+Umgesetzt mit Unterstützung von **Grok (xAI)**:
 
-- Struktur und Anforderungen aus dem Aufgaben-PDF / Screenshot extrahiert
-- Grundgerüst (HTML/CSS/JS) und dunkles Design entworfen
-- Logik für Toggle, Slider-Regeln und localStorage formuliert
-- README und Kommentare im Code geschrieben
+- Anforderungen aus der Aufgabenbeschreibung extrahiert
+- Struktur, dunkles Design und Interaktionslogik entworfen
+- Fallback für robustes Laden + localStorage ergänzt
+- README und Code-Kommentare geschrieben
 
-Der Code ist bewusst einfach und nachvollziehbar gehalten, damit er im Gespräch erklärt werden kann.
+Der Code bleibt bewusst einfach und erklärbar (kein Framework).
 
-## Hinweise zur Bewertung
+---
 
-- Alles läuft ohne Fehler in der Browser-Konsole
-- Code ist klar strukturiert und kommentiert
+## Hinweise
+
+- Keine Fehler in der Browser-Konsole (außer harmlosem Hinweis, wenn Fallback greift)
+- Code klar strukturiert und kommentiert
 - Funktioniert auf schmalen Bildschirmen
-- Projekt startet mit den obigen zwei Schritten ohne weitere Fragen
+- Start mit einem Befehl – ohne weitere Fragen
