@@ -2,23 +2,29 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayvo – Licht-Kachel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Ayvo – Lichtsteuerung</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>" />
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <div class="logo">
-        <span class="logo-icon">◇</span>
-        <span class="logo-text">AYVO</span>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span class="brand-name">AYVO</span>
+          <span class="brand-sub">Lichtsteuerung</span>
+        </div>
       </div>
-      <h1>Lichtsteuerung</h1>
-      <p class="subtitle">Dashboard – Räume & Lichter</p>
+      <div class="header-meta" id="header-meta">
+        <span class="meta-pill" id="lights-summary">–</span>
+      </div>
     </header>
 
     <main id="rooms-container" class="rooms" aria-live="polite">
-      <!-- Räume werden dynamisch geladen -->
+      <p class="loading">Lade Lichter…</p>
     </main>
 
     <footer class="footer">
